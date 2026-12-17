@@ -1,0 +1,31 @@
+/* Branded media controls sit beneath the picture, keeping slide captions clear. */
+.cp-player{width:100%;min-width:0;background:var(--cp-navy);color:white;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.18)}.cp-screen{position:relative;aspect-ratio:16/9;background:#080810}.cp-player .cp-screen video{display:block!important;width:100%!important;height:100%!important;position:absolute!important;inset:0;object-fit:contain;border-radius:0!important;box-shadow:none!important;max-width:none!important}
+.cp-big-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:80px;height:80px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:var(--cp-blue);color:white;box-shadow:0 8px 30px rgba(0,0,0,.3);cursor:pointer;transition:transform .16s,background .16s}.cp-big-play:hover{transform:translate(-50%,-50%) scale(1.07)}.cp-big-play svg{width:34px;height:34px;margin-left:4px}.cp-player [hidden]{display:none!important}
+.cp-control-bar{padding:12px 16px 10px;background:var(--cp-navy)}.cp-seek{display:block;width:100%;height:4px!important;min-height:4px;border:0;border-radius:8px;margin:0 0 8px;padding:0;appearance:none;background:linear-gradient(to right,var(--cp-blue) var(--progress,0%),#475569 var(--progress,0%));cursor:pointer}.cp-seek::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:white;border-radius:50%;box-shadow:0 0 0 2px var(--cp-blue)}.cp-control-row{display:flex;align-items:center;gap:10px;min-height:36px}.cp-control-row button{display:grid;place-items:center;width:36px;height:36px;padding:6px;border:0;border-radius:8px;background:transparent;color:white;cursor:pointer}.cp-control-row button:hover{background:rgba(255,255,255,.12)}.cp-time{font:500 12px 'IBM Plex Mono',monospace;white-space:nowrap;color:#E4E9F7}.cp-control-spacer{flex:1}.cp-volume{width:65px!important;height:4px!important;accent-color:var(--cp-blue);padding:0;cursor:pointer}.cp-speed{font:500 12px 'IBM Plex Sans',sans-serif;background:var(--cp-navy);color:white;border:1px solid #475569;border-radius:7px;padding:5px;cursor:pointer}.cp-player button:focus-visible,.cp-player input:focus-visible,.cp-player select:focus-visible{outline:3px solid white;outline-offset:3px}
+#videos.cp-intro>.cp-player{max-width:480px;justify-self:end}.cpv-media>.cp-player{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:0}.cpv-media .cp-screen{flex:1;min-height:0;aspect-ratio:auto}.cpv-media .cp-control-bar{flex-shrink:0}.cp-player:fullscreen{display:flex;flex-direction:column;width:100vw;height:100vh;border-radius:0;background:black}.cp-player:fullscreen .cp-screen{flex:1;min-height:0;aspect-ratio:auto}.cp-player:fullscreen .cp-control-bar{flex-shrink:0;width:100%}.cp-native-fallback .cp-big-play,.cp-native-fallback .cp-control-bar{display:none}
+@media(max-width:760px){.cp-big-play{width:64px;height:64px}.cp-control-bar{padding:12px 10px 6px}.cp-control-row{gap:4px}.cp-volume{display:none}.cp-speed{max-width:63px}#videos.cp-intro>.cp-player{max-width:none}.cpv-media{min-height:300px!important}}
+
+/* Starting plate: clean website thumbnail until playback begins. */
+.cp-start-plate{display:none;position:absolute;inset:auto 0 0;padding:48px 24px 22px;background:linear-gradient(transparent,rgba(5,12,35,.94));pointer-events:none;z-index:2;text-align:left}
+.cp-plate-eyebrow{display:block;font:600 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#BFCBFF;margin-bottom:7px}
+.cp-plate-title{display:block;font:600 clamp(20px,2.3vw,32px)/1.12 'Barlow Condensed',sans-serif;color:white;max-width:94%;text-wrap:balance}
+.cp-poster-cover{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080810;pointer-events:none;z-index:1}
+.cp-thumbnail .cp-start-plate,.cp-thumbnail .cp-poster-cover{display:block}
+.cp-thumbnail .cp-control-bar{display:none}
+.cp-big-play{z-index:3}
+.cp-thumbnail .cp-big-play{top:43%}
+@media(max-width:760px){.cp-start-plate{padding:38px 18px 18px}.cp-plate-title{font-size:24px}.cp-plate-eyebrow{font-size:10px}.cpv-media{min-height:0!important;aspect-ratio:16/9!important}}
+
+.cp-player{--cp-blue:#6D28D9;--cp-navy:#171022}.cp-thumbnail .cp-big-play{top:44%}.cp-player .cp-screen video{margin:0!important}
+
+/* One working lower-left Play button; the presenter stays unobstructed. */
+.cp-player .cp-big-play,.cp-player.cp-thumbnail .cp-big-play{top:auto;left:3.3%;bottom:4.5%;transform:none;width:clamp(44px,7.4%,80px);height:auto;aspect-ratio:1;border:2px solid var(--cp-blue);background:white;color:var(--cp-blue);box-shadow:0 0 18px color-mix(in srgb,var(--cp-blue),transparent 35%)}
+.cp-player .cp-big-play:hover{transform:scale(1.05)}
+.cp-player .cp-big-play svg{width:53%;height:53%;margin-left:7%}
+.cp-player.cp-baked-plate.cp-thumbnail .cp-big-play{background:transparent;border-color:transparent;color:transparent;box-shadow:none}
+.cp-player.cp-baked-plate.cp-thumbnail .cp-big-play svg{visibility:hidden}
+.cp-player .cp-big-play:focus-visible{outline:3px solid white;outline-offset:3px}
+.cp-player .cp-start-plate{padding-left:15%;padding-bottom:4.8%;padding-right:4%}
+.cp-player .cp-plate-title{font-size:clamp(18px,2.2vw,32px);max-width:100%}
+.cp-player .cp-plate-eyebrow{font-size:clamp(9px,.8vw,11px);margin-bottom:5px}
+@media(max-width:760px){.cp-player .cp-start-plate{padding-left:max(19%,68px);padding-bottom:5%;}.cp-player .cp-plate-title{font-size:clamp(17px,4.6vw,24px)}.cp-player .cp-plate-eyebrow{margin-bottom:3px}}

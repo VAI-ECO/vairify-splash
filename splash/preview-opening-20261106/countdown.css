@@ -1,0 +1,8 @@
+.preview-countdown{align-self:flex-start;color:#2F7A55;display:flex;flex-direction:column;gap:8px;max-width:100%;margin:0;font-family:'Archivo',Arial,sans-serif}
+.preview-countdown__label{font-size:clamp(12px,1.1vw,15px);font-weight:900;line-height:1.5;letter-spacing:.45px;text-wrap:balance}
+.preview-countdown__timer{font-size:clamp(21px,2vw,27px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:.5px;white-space:nowrap}
+.preview-countdown__timer[hidden]{display:none}
+.preview-countdown--secondary{margin:18px 0}
+@media(max-width:480px){.preview-countdown__label{font-size:12px}.preview-countdown__timer{font-size:22px}}
+
+html[data-theme="dark"] .preview-countdown{color:#7ed7aa}
