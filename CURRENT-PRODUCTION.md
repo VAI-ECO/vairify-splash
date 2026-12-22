@@ -16,3 +16,7 @@ Sept–Oct content of `main`.
 The app hands out `https://vairify.io/join/<code>`. The vairify.io block of `/etc/caddy/Caddyfile` forwards
 `/join/*` to `https://app.vairify.io` with the code and query string kept (302). Script and rollback:
 `ops/join-redirect-20261222/deploy.sh`.
+
+The same block also forwards `/q/*` (profile QR codes) and `/<V.A.I.>` (three capital letters, five digits) to the app:
+`ops/profile-qr-redirect-20261222/deploy.sh`. `/trust/<code>.svg` is not forwarded: no trust badge service exists in the
+app or database, so there is nothing to forward to.
