@@ -11,3 +11,8 @@ Sept–Oct content of `main`.
 - **Videos** are not in git because they exceed GitHub's file limit. They are kept in
   `~/VAI/landing-media/vairify.io/`, and their checksums are listed in `MEDIA-SHA256.txt`.
 - **Rule:** change the site here first, then deploy. Never edit the server copy alone.
+
+## Web server rule: member join links (22 Dec 2026)
+The app hands out `https://vairify.io/join/<code>`. The vairify.io block of `/etc/caddy/Caddyfile` forwards
+`/join/*` to `https://app.vairify.io` with the code and query string kept (302). Script and rollback:
+`ops/join-redirect-20261222/deploy.sh`.
