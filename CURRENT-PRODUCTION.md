@@ -20,3 +20,5 @@ The app hands out `https://vairify.io/join/<code>`. The vairify.io block of `/et
 The same block also forwards `/q/*` (profile QR codes) and `/<V.A.I.>` (three capital letters, five digits) to the app:
 `ops/profile-qr-redirect-20261222/deploy.sh`. `/trust/<code>.svg` is not forwarded: no trust badge service exists in the
 app or database, so there is nothing to forward to.
+
+The same block forwards `/splash/preregister.html` to `https://app.vairify.io/preregister` (live 22 Dec 2026, 16:57 Bangkok), because the old page's reservation service (Supabase byvduhjffsygsubcwlxz) sent no email and its reservations never reached the live app: `ops/preregister-redirect-20261222/deploy.sh`.
